@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vaultiq – Stöd utvecklingen &amp; ladda ner</title>
+  <link rel="icon" type="image/png" href="vaultiq-logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="vaultiq-logo.png" alt="Vaultiq logotyp" />
+        <span>Vaultiq</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#donate" data-i18n="navDonate">Stöd Vaultiq</a>
+        <a href="#feedback" data-i18n="navFeedback">Önska funktion</a>
+        <a href="#why" data-i18n="navFeatures">Säkerhet</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Integritetspolicy</a>
+        <button id="langToggle" class="lang-btn" type="button">SV / EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge" data-i18n="heroBadge">100 % lokalt • Reklamfritt • Zero-Knowledge</div>
+      <h1>
+        <span data-i18n="heroTitle1">Håll dina lösenord</span>
+        <span class="gradient-text" data-i18n="heroTitle2">helt i dina egna händer.</span>
+      </h1>
+      <p data-i18n="heroSub">
+        Vaultiq är byggt för att vara fritt från molnkonto, spårning och abonnemang.
+        Om du uppskattar appen får du gärna lämna ett frivilligt bidrag för fortsatt underhåll, säkerhetsuppdateringar och nya funktioner.
+      </p>
+      <div class="hero-actions" id="download">
+        <a href="#donate" class="btn btn-primary" data-i18n="heroDonateCta">Stöd utvecklingen</a>
+        <a href="privacy.html" class="btn btn-secondary" data-i18n="heroPrivacyCta">Läs integritetspolicyn</a>
+      </div>
+    </section>
+
+    <section class="section" id="donate">
+      <div class="donate-shell">
+
+        <!-- Left: Donation selector -->
+        <div class="card">
+          <div class="eyebrow" data-i18n="donateEyebrow">FRIVILLIGT STÖD</div>
+          <h2 data-i18n="donateTitle">Bjud på en kaffe eller stötta underhållet</h2>
+          <p class="card-sub" data-i18n="donateSub">
+            Alla funktioner i Vaultiq är alltid gratis. Ditt bidrag går direkt till utveckling, testning och nya uppdateringar.
+          </p>
+
+          <div class="amount-grid" id="amountGrid">
+            <button type="button" class="amount-pill" data-sek="35" data-usd="5">
+              35 kr <span data-i18n="tierCoffee">Kaffe</span>
+            </button>
+            <button type="button" class="amount-pill active" data-sek="100" data-usd="10">
+              100 kr <span data-i18n="tierMaintain">Underhåll</span>
+            </button>
+            <button type="button" class="amount-pill" data-sek="250" data-usd="25">
+              250 kr <span data-i18n="tierSupporter">Supporter</span>
+            </button>
+            <button type="button" class="amount-pill" data-sek="custom" data-usd="custom">
+              <span data-i18n="tierCustomTitle">Valfritt</span>
+              <span data-i18n="tierCustomSub">Eget belopp</span>
+            </button>
+          </div>
+
+          <div class="custom-amount-row" id="customAmountRow" style="display:none;">
+            <input id="customAmountInput" class="input" type="number" min="1" placeholder="Belopp" />
+          </div>
+
+          <div class="methods-stack">
+            <!-- International platforms -->
+            <div class="method-box">
+              <div class="method-header">
+                <span class="method-title" data-i18n="intlTitle">Kort, PayPal &amp; GitHub</span>
+                <span class="tag-cyan" id="selectedAmountTag">100 kr</span>
+              </div>
+              <p style="font-size:0.85rem;color:var(--muted);" data-i18n="intlDesc">
+                Välj det alternativ som passar dig bäst:
+              </p>
+              <div class="ext-buttons">
+                <a id="bmacLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Buy Me a Coffee</a>
+                <a id="ghSponsorsLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Sponsors</a>
+                <a id="paypalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">PayPal.me</a>
+                <a id="stripeLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:none;" data-i18n="cardBtn">Betala med kort</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Why Vaultiq -->
+        <div class="card" id="why">
+          <div class="eyebrow" data-i18n="whyEyebrow">VARFÖR VAULTIQ</div>
+          <h2 data-i18n="whyTitle">Byggt för säkerhet, inte prenumerationer</h2>
+          <p class="card-sub" data-i18n="whySub">
+            Ditt stöd hjälper till att hålla Vaultiq uppdaterat för Windows och Android utan att behöva låsa funktioner bakom betalväggar.
+          </p>
+
+          <ul class="feature-list">
+            <li class="feature-item">
+              <div class="feature-dot">✓</div>
+              <div>
+                <strong data-i18n="f1Title">Argon2id + AES-256-GCM</strong>
+                <span data-i18n="f1Desc">Allt sparas krypterat i en samlad fil på din egen enhet. Huvudlösenordet lagras aldrig.</span>
+              </div>
+            </li>
+            <li class="feature-item">
+              <div class="feature-dot">✓</div>
+              <div>
+                <strong data-i18n="f2Title">Lokal Wi-Fi-synk utan moln</strong>
+                <span data-i18n="f2Desc">Synka direkt mellan dator och mobil med engångs-PIN och krypterad anslutning.</span>
+              </div>
+            </li>
+            <li class="feature-item">
+              <div class="feature-dot">✓</div>
+              <div>
+                <strong data-i18n="f3Title">Google Authenticator &amp; Biometri</strong>
+                <span data-i18n="f3Desc">Stöd för Windows Hello, Android-fingeravtryck, Autofyll samt inbyggd 2FA-generator.</span>
+              </div>
+            </li>
+            <li class="feature-item">
+              <div class="feature-dot">✓</div>
+              <div>
+                <strong data-i18n="f4Title">Zero Telemetry</strong>
+                <span data-i18n="f4Desc">Ingen analys, inga annonser och ingen konto-registrering krävs.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="feedback" style="padding-top:0;">
+      <div class="card">
+        <div class="eyebrow" data-i18n="fbEyebrow">FEEDBACK &amp; IDÉER</div>
+        <h2 data-i18n="fbTitle">Önska en ny funktion till Vaultiq</h2>
+        <p class="card-sub" data-i18n="fbSub">
+          Saknar du något eller har du ett förslag? Skicka in din idé direkt via e-post eller GitHub.
+        </p>
+
+        <div class="methods-stack">
+          <div style="display:grid;grid-template-columns:1fr 220px;gap:12px;">
+            <input id="fbTitleInput" class="input" type="text" placeholder="Titel på din idé..." />
+            <select id="fbTypeSelect" class="input">
+              <option value="Feature" data-i18n="fbTypeFeature">Ny funktion</option>
+              <option value="Design" data-i18n="fbTypeDesign">Design / UX</option>
+              <option value="Bug" data-i18n="fbTypeBug">Buggrapport</option>
+            </select>
+          </div>
+          <textarea id="fbBodyInput" class="input" rows="4" placeholder="Beskriv hur funktionen skulle fungera..."></textarea>
+
+          <div class="hero-actions" style="justify-content:flex-start;">
+            <button type="button" id="fbFormspreeBtn" class="btn btn-primary" style="display:none;" data-i18n="fbSendDirect">Skicka direkt</button>
+            <button type="button" id="fbEmailBtn" class="btn btn-primary" data-i18n="fbSendEmail">Skicka via e-post</button>
+            <button type="button" id="fbGitHubBtn" class="btn btn-secondary" data-i18n="fbSendGitHub">Skapa på GitHub</button>
+          </div>
+          <div class="toast" id="fbToast"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="yearNow"></span> Vaultiq</span>
+      <a href="privacy.html" data-i18n="navPrivacy">Integritetspolicy</a>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
