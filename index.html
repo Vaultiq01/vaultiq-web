@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Vaultiq – Stöd utvecklingen &amp; ladda ner</title>
   <link rel="icon" type="image/png" href="vaultiq-logo.png" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
 
@@ -133,16 +133,19 @@
             </li>
           </ul>
 
-          <div class="method-box" style="margin-top:20px;">
+          <div class="method-box" id="support" style="margin-top:20px;">
             <div class="method-header">
               <span class="method-title" data-i18n="supportBoxTitle">Support &amp; Kontakt</span>
             </div>
             <p style="font-size:0.85rem;color:var(--muted);" data-i18n="supportBoxDesc">
-              Behöver du hjälp eller har frågor? Mejla vår support direkt:
+              Behöver du hjälp eller har frågor? Skriv kort nedan och skicka via din e-postapp:
             </p>
+            <input id="supportTitleInput" class="input" type="text" placeholder="Ämne (t.ex. Hjälp med synk)..." />
+            <textarea id="supportBodyInput" class="input" rows="2" placeholder="Beskriv din fråga eller ditt problem..."></textarea>
             <div class="ext-buttons">
-              <a id="supportEmailCardLink" href="mailto:b00mer1989gaming@gmail.com" class="btn btn-secondary">b00mer1989gaming@gmail.com</a>
+              <button type="button" id="supportEmailBtn" class="btn btn-secondary" data-i18n="supportEmailBtn">Skicka support via e-post</button>
             </div>
+            <div class="toast" id="supportToast"></div>
           </div>
         </div>
 
@@ -154,7 +157,7 @@
     <div class="container footer-inner">
       <span>© <span id="yearNow"></span> Vaultiq</span>
       <div style="display:flex;gap:18px;flex-wrap:wrap;">
-        <a id="supportEmailFooterLink" href="mailto:b00mer1989gaming@gmail.com">Support: b00mer1989gaming@gmail.com</a>
+        <a href="#support" data-i18n="navSupport">Support</a>
         <a href="roadmap.html" data-i18n="navRoadmap">Pågår nu</a>
         <a href="feedback.html" data-i18n="navFeedback">Önska funktion</a>
         <a href="privacy.html" data-i18n="navPrivacy">Integritetspolicy</a>
@@ -163,6 +166,6 @@
   </footer>
 
   <script src="config.js"></script>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

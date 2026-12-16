@@ -9,6 +9,7 @@
       navRoadmap: "Pågår nu",
       navFeedback: "Önska funktion",
       navPrivacy: "Integritetspolicy",
+      navSupport: "Support",
       backHomeBtn: "← Till startsidan",
       heroBadge: "100 % lokalt • Reklamfritt • Zero-Knowledge",
       heroTitle1: "Håll dina lösenord",
@@ -54,7 +55,11 @@
       f4Title: "Zero Telemetry",
       f4Desc: "Ingen analys, inga annonser och ingen konto-registrering krävs.",
       supportBoxTitle: "Support & Kontakt",
-      supportBoxDesc: "Behöver du hjälp eller har frågor? Mejla vår support direkt:",
+      supportBoxDesc: "Behöver du hjälp eller har frågor? Skriv kort nedan och skicka via din e-postapp:",
+      supportTitlePh: "Ämne (t.ex. Hjälp med synk)...",
+      supportBodyPh: "Beskriv din fråga eller ditt problem...",
+      supportEmailBtn: "Skicka support via e-post",
+      supportNeedTitle: "Skriv minst ett ämne för ditt supportärende.",
       fbEyebrow: "FEEDBACK & IDÉER",
       fbTitle: "Önska en ny funktion till Vaultiq",
       fbSub: "Saknar du något eller har du ett förslag? Skicka in din idé direkt via e-post eller GitHub — ingen valvdata bifogas någonsin.",
@@ -74,6 +79,7 @@
       navRoadmap: "Roadmap",
       navFeedback: "Request Feature",
       navPrivacy: "Privacy Policy",
+      navSupport: "Support",
       backHomeBtn: "← Back to Home",
       heroBadge: "100% Local • Ad-Free • Zero-Knowledge",
       heroTitle1: "Keep your passwords",
@@ -119,7 +125,11 @@
       f4Title: "Zero Telemetry",
       f4Desc: "No analytics, no ads, and no account sign-up required.",
       supportBoxTitle: "Support & Contact",
-      supportBoxDesc: "Need help or have questions? Email our support directly:",
+      supportBoxDesc: "Need help or have questions? Write briefly below and send via your email app:",
+      supportTitlePh: "Subject (e.g. Help with sync)...",
+      supportBodyPh: "Describe your question or issue...",
+      supportEmailBtn: "Send support via Email",
+      supportNeedTitle: "Please enter at least a subject for your support request.",
       fbEyebrow: "FEEDBACK & IDEAS",
       fbTitle: "Request a new Vaultiq feature",
       fbSub: "Missing something or have an idea? Send your suggestion via email or GitHub — no vault data is ever attached.",
@@ -156,26 +166,11 @@
     const fbFormspree = document.getElementById("fbFormspreeBtn");
     const fbEmail = document.getElementById("fbEmailBtn");
     const fbGitHub = document.getElementById("fbGitHubBtn");
+    const supportBtn = document.getElementById("supportEmailBtn");
     if (fbFormspree && cfg.formspreeEndpoint) fbFormspree.style.display = "inline-flex";
     if (fbEmail && !cfg.featureRequestEmail) fbEmail.style.display = "none";
     if (fbGitHub && !cfg.gitHubIssuesNewUrl) fbGitHub.style.display = "none";
-
-    const email = (cfg.featureRequestEmail || "").trim();
-    const supportCardLink = document.getElementById("supportEmailCardLink");
-    const supportFooterLink = document.getElementById("supportEmailFooterLink");
-    if (email) {
-      if (supportCardLink) {
-        supportCardLink.href = `mailto:${email}`;
-        supportCardLink.textContent = email;
-      }
-      if (supportFooterLink) {
-        supportFooterLink.href = `mailto:${email}`;
-        supportFooterLink.textContent = `Support: ${email}`;
-      }
-    } else {
-      if (supportCardLink) supportCardLink.style.display = "none";
-      if (supportFooterLink) supportFooterLink.style.display = "none";
-    }
+    if (supportBtn && !cfg.featureRequestEmail) supportBtn.style.display = "none";
   }
 
   function updateAmounts() {
@@ -219,6 +214,11 @@
     const fbBody = document.getElementById("fbBodyInput");
     if (fbTitle) fbTitle.placeholder = strings.fbTitlePh;
     if (fbBody) fbBody.placeholder = strings.fbBodyPh;
+
+    const supTitle = document.getElementById("supportTitleInput");
+    const supBody = document.getElementById("supportBodyInput");
+    if (supTitle) supTitle.placeholder = strings.supportTitlePh;
+    if (supBody) supBody.placeholder = strings.supportBodyPh;
     updateAmounts();
   }
 
@@ -268,6 +268,25 @@
     }
     if (toast) toast.textContent = "";
     return { title: `[${type}] ${title}`, body };
+  }
+
+  const supportEmailBtn = document.getElementById("supportEmailBtn");
+  if (supportEmailBtn) {
+    supportEmailBtn.addEventListener("click", () => {
+      const titleEl = document.getElementById("supportTitleInput");
+      const bodyEl = document.getElementById("supportBodyInput");
+      const toast = document.getElementById("supportToast");
+      const subject = titleEl ? (titleEl.value || "").trim() : "";
+      const body = bodyEl ? (bodyEl.value || "").trim() : "";
+      if (!subject) {
+        if (toast) toast.textContent = dict[lang].supportNeedTitle;
+        return;
+      }
+      if (toast) toast.textContent = "";
+      if (!cfg.featureRequestEmail) return;
+      const url = `mailto:${cfg.featureRequestEmail}?subject=${encodeURIComponent("[Vaultiq Support] " + subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = url;
+    });
   }
 
   const fbEmailBtn = document.getElementById("fbEmailBtn");
