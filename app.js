@@ -53,6 +53,8 @@
       f3Desc: "Stöd för Windows Hello, Android-fingeravtryck, Autofyll samt inbyggd 2FA-generator.",
       f4Title: "Zero Telemetry",
       f4Desc: "Ingen analys, inga annonser och ingen konto-registrering krävs.",
+      supportBoxTitle: "Support & Kontakt",
+      supportBoxDesc: "Behöver du hjälp eller har frågor? Mejla vår support direkt:",
       fbEyebrow: "FEEDBACK & IDÉER",
       fbTitle: "Önska en ny funktion till Vaultiq",
       fbSub: "Saknar du något eller har du ett förslag? Skicka in din idé direkt via e-post eller GitHub — ingen valvdata bifogas någonsin.",
@@ -116,6 +118,8 @@
       f3Desc: "Supports Windows Hello, Android Fingerprint, Android Autofill, and built-in 2FA codes.",
       f4Title: "Zero Telemetry",
       f4Desc: "No analytics, no ads, and no account sign-up required.",
+      supportBoxTitle: "Support & Contact",
+      supportBoxDesc: "Need help or have questions? Email our support directly:",
       fbEyebrow: "FEEDBACK & IDEAS",
       fbTitle: "Request a new Vaultiq feature",
       fbSub: "Missing something or have an idea? Send your suggestion via email or GitHub — no vault data is ever attached.",
@@ -155,6 +159,23 @@
     if (fbFormspree && cfg.formspreeEndpoint) fbFormspree.style.display = "inline-flex";
     if (fbEmail && !cfg.featureRequestEmail) fbEmail.style.display = "none";
     if (fbGitHub && !cfg.gitHubIssuesNewUrl) fbGitHub.style.display = "none";
+
+    const email = (cfg.featureRequestEmail || "").trim();
+    const supportCardLink = document.getElementById("supportEmailCardLink");
+    const supportFooterLink = document.getElementById("supportEmailFooterLink");
+    if (email) {
+      if (supportCardLink) {
+        supportCardLink.href = `mailto:${email}`;
+        supportCardLink.textContent = email;
+      }
+      if (supportFooterLink) {
+        supportFooterLink.href = `mailto:${email}`;
+        supportFooterLink.textContent = `Support: ${email}`;
+      }
+    } else {
+      if (supportCardLink) supportCardLink.style.display = "none";
+      if (supportFooterLink) supportFooterLink.style.display = "none";
+    }
   }
 
   function updateAmounts() {
