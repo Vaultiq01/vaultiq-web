@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vaultiq – Önska en funktion</title>
+  <link rel="icon" type="image/png" href="vaultiq-logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="vaultiq-logo.png" alt="Vaultiq logotyp" />
+        <span>Vaultiq</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-i18n="navHome">Hem</a>
+        <a href="roadmap.html" data-i18n="navRoadmap">Pågår nu</a>
+        <a href="feedback.html" class="active" data-i18n="navFeedback">Önska funktion</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Integritetspolicy</a>
+        <button id="langToggle" class="lang-btn" type="button">SV / EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section" style="padding-top:44px;">
+      <div class="card" style="max-width:780px;margin:0 auto;">
+        <div class="eyebrow" data-i18n="fbEyebrow">FEEDBACK &amp; IDÉER</div>
+        <h1 style="font-size:clamp(1.7rem,3.5vw,2.3rem);margin-bottom:8px;" data-i18n="fbTitle">Önska en ny funktion till Vaultiq</h1>
+        <p class="card-sub" data-i18n="fbSub">
+          Saknar du något eller har du ett förslag? Skicka in din idé direkt via e-post eller GitHub — ingen valvdata bifogas någonsin.
+        </p>
+
+        <div class="methods-stack">
+          <div style="display:grid;grid-template-columns:1fr 220px;gap:12px;">
+            <input id="fbTitleInput" class="input" type="text" placeholder="Titel på din idé..." />
+            <select id="fbTypeSelect" class="input">
+              <option value="Feature" data-i18n="fbTypeFeature">Ny funktion</option>
+              <option value="Design" data-i18n="fbTypeDesign">Design / UX</option>
+              <option value="Bug" data-i18n="fbTypeBug">Buggrapport</option>
+            </select>
+          </div>
+          <textarea id="fbBodyInput" class="input" rows="5" placeholder="Beskriv hur funktionen skulle fungera..."></textarea>
+
+          <div class="hero-actions" style="justify-content:flex-start;">
+            <button type="button" id="fbFormspreeBtn" class="btn btn-primary" style="display:none;" data-i18n="fbSendDirect">Skicka direkt</button>
+            <button type="button" id="fbEmailBtn" class="btn btn-primary" data-i18n="fbSendEmail">Skicka via e-post</button>
+            <button type="button" id="fbGitHubBtn" class="btn btn-secondary" data-i18n="fbSendGitHub">Skapa på GitHub</button>
+            <a href="index.html" class="btn btn-secondary" data-i18n="backHomeBtn">← Till startsidan</a>
+          </div>
+          <div class="toast" id="fbToast"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="yearNow"></span> Vaultiq</span>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="index.html" data-i18n="navHome">Hem</a>
+        <a href="roadmap.html" data-i18n="navRoadmap">Pågår nu</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Integritetspolicy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

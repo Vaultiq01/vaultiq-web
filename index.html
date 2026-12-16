@@ -16,10 +16,9 @@
         <span>Vaultiq</span>
       </a>
       <nav class="nav-links">
-        <a href="#roadmap" data-i18n="navRoadmap">Pågår nu</a>
-        <a href="#donate" data-i18n="navDonate">Stöd Vaultiq</a>
-        <a href="#feedback" data-i18n="navFeedback">Önska funktion</a>
-        <a href="#why" data-i18n="navFeatures">Säkerhet</a>
+        <a href="index.html" class="active" data-i18n="navHome">Hem</a>
+        <a href="roadmap.html" data-i18n="navRoadmap">Pågår nu</a>
+        <a href="feedback.html" data-i18n="navFeedback">Önska funktion</a>
         <a href="privacy.html" data-i18n="navPrivacy">Integritetspolicy</a>
         <button id="langToggle" class="lang-btn" type="button">SV / EN</button>
       </nav>
@@ -40,43 +39,8 @@
       <div class="hero-actions" id="download">
         <a href="https://github.com/Vaultiq01/vaultiq/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="heroDownloadCta">Ladda ner (Windows &amp; Android)</a>
         <a href="https://apps.microsoft.com/detail/9NCFDHTDB5V5" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="heroStoreCta">Microsoft Store</a>
-        <a href="#donate" class="btn btn-secondary" data-i18n="heroDonateCta">Stöd utvecklingen</a>
-      </div>
-    </section>
-
-    <section class="section" id="roadmap" style="padding-bottom:12px;">
-      <div class="card">
-        <div class="eyebrow" data-i18n="rmEyebrow">TRANSPARENT UTVECKLING</div>
-        <h2 data-i18n="rmTitle">Detta arbetar vi på just nu</h2>
-        <p class="card-sub" data-i18n="rmSub">
-          Aktuell ute nu är v1.0/v1.1. Nedan ser du funktionerna som färdigställs inför nästa samlade uppdatering!
-        </p>
-
-        <div class="roadmap-grid">
-          <div class="roadmap-item is-active">
-            <span class="status-pill status-active" data-i18n="rm1Badge">Testas nu • Nästa release</span>
-            <h3 data-i18n="rm1Title">Anonym Dataläckekontroll</h3>
-            <p data-i18n="rm1Desc">
-              Valfri kontroll mot läckta lösenord via k-Anonymity (lösenordet lämnar aldrig din enhet) inför kommande storuppdatering.
-            </p>
-          </div>
-
-          <div class="roadmap-item">
-            <span class="status-pill status-next" data-i18n="rm2Badge">Färdigkodat • Kommer i nästa release</span>
-            <h3 data-i18n="rm2Title">Chrome/Edge-tillägg &amp; Snabbsök</h3>
-            <p data-i18n="rm2Desc">
-              Webbläsartillägg för autofyll via lokal krypterad brygga, Windows systemfält och snabbgenvägen Ctrl+Shift+V.
-            </p>
-          </div>
-
-          <div class="roadmap-item">
-            <span class="status-pill status-next" data-i18n="rm3Badge">Färdigkodat • Kommer i nästa release</span>
-            <h3 data-i18n="rm3Title">Betalkort, Anteckningar &amp; Skärmskydd</h3>
-            <p data-i18n="rm3Desc">
-              Krypterade betalkort och säkra anteckningar, återställning av lösenordshistorik och skärmdumpsskydd på Windows &amp; Android.
-            </p>
-          </div>
-        </div>
+        <a href="roadmap.html" class="btn btn-secondary" data-i18n="heroRoadmapCta">Se vad som pågår nu</a>
+        <a href="feedback.html" class="btn btn-secondary" data-i18n="heroFeedbackCta">Önska funktion</a>
       </div>
     </section>
 
@@ -112,10 +76,9 @@
           </div>
 
           <div class="methods-stack">
-            <!-- International platforms -->
             <div class="method-box">
               <div class="method-header">
-                <span class="method-title" data-i18n="intlTitle">Kort, PayPal &amp; GitHub</span>
+                <span class="method-title" data-i18n="intlTitle">Kort, PayPal &amp; Buy Me a Coffee</span>
                 <span class="tag-cyan" id="selectedAmountTag">100 kr</span>
               </div>
               <p style="font-size:0.85rem;color:var(--muted);" data-i18n="intlDesc">
@@ -173,41 +136,16 @@
 
       </div>
     </section>
-
-    <section class="section" id="feedback" style="padding-top:0;">
-      <div class="card">
-        <div class="eyebrow" data-i18n="fbEyebrow">FEEDBACK &amp; IDÉER</div>
-        <h2 data-i18n="fbTitle">Önska en ny funktion till Vaultiq</h2>
-        <p class="card-sub" data-i18n="fbSub">
-          Saknar du något eller har du ett förslag? Skicka in din idé direkt via e-post eller GitHub.
-        </p>
-
-        <div class="methods-stack">
-          <div style="display:grid;grid-template-columns:1fr 220px;gap:12px;">
-            <input id="fbTitleInput" class="input" type="text" placeholder="Titel på din idé..." />
-            <select id="fbTypeSelect" class="input">
-              <option value="Feature" data-i18n="fbTypeFeature">Ny funktion</option>
-              <option value="Design" data-i18n="fbTypeDesign">Design / UX</option>
-              <option value="Bug" data-i18n="fbTypeBug">Buggrapport</option>
-            </select>
-          </div>
-          <textarea id="fbBodyInput" class="input" rows="4" placeholder="Beskriv hur funktionen skulle fungera..."></textarea>
-
-          <div class="hero-actions" style="justify-content:flex-start;">
-            <button type="button" id="fbFormspreeBtn" class="btn btn-primary" style="display:none;" data-i18n="fbSendDirect">Skicka direkt</button>
-            <button type="button" id="fbEmailBtn" class="btn btn-primary" data-i18n="fbSendEmail">Skicka via e-post</button>
-            <button type="button" id="fbGitHubBtn" class="btn btn-secondary" data-i18n="fbSendGitHub">Skapa på GitHub</button>
-          </div>
-          <div class="toast" id="fbToast"></div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
       <span>© <span id="yearNow"></span> Vaultiq</span>
-      <a href="privacy.html" data-i18n="navPrivacy">Integritetspolicy</a>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="roadmap.html" data-i18n="navRoadmap">Pågår nu</a>
+        <a href="feedback.html" data-i18n="navFeedback">Önska funktion</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Integritetspolicy</a>
+      </div>
     </div>
   </footer>
 

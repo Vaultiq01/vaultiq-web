@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vaultiq – Detta arbetar vi på just nu</title>
+  <link rel="icon" type="image/png" href="vaultiq-logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="vaultiq-logo.png" alt="Vaultiq logotyp" />
+        <span>Vaultiq</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-i18n="navHome">Hem</a>
+        <a href="roadmap.html" class="active" data-i18n="navRoadmap">Pågår nu</a>
+        <a href="feedback.html" data-i18n="navFeedback">Önska funktion</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Integritetspolicy</a>
+        <button id="langToggle" class="lang-btn" type="button">SV / EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section" style="padding-top:44px;">
+      <div class="card">
+        <div class="eyebrow" data-i18n="rmEyebrow">TRANSPARENT UTVECKLING</div>
+        <h1 style="font-size:clamp(1.7rem,3.5vw,2.3rem);margin-bottom:8px;" data-i18n="rmTitle">Detta arbetar vi på just nu</h1>
+        <p class="card-sub" data-i18n="rmSub">
+          Aktuell ute nu är v1.0/v1.1. Nedan ser du funktionerna som färdigställs och testas inför nästa samlade uppdatering!
+        </p>
+
+        <div class="roadmap-grid">
+          <div class="roadmap-item is-active">
+            <span class="status-pill status-active" data-i18n="rm1Badge">Testas nu • Nästa release</span>
+            <h3 data-i18n="rm1Title">Anonym Dataläckekontroll</h3>
+            <p data-i18n="rm1Desc">
+              Valfri kontroll mot läckta lösenord via k-Anonymity (lösenordet lämnar aldrig din enhet) inför kommande storuppdatering.
+            </p>
+          </div>
+
+          <div class="roadmap-item">
+            <span class="status-pill status-next" data-i18n="rm2Badge">Färdigkodat • Nästa release</span>
+            <h3 data-i18n="rm2Title">Chrome/Edge-tillägg &amp; Snabbsök</h3>
+            <p data-i18n="rm2Desc">
+              Webbläsartillägg för autofyll via lokal krypterad brygga, Windows systemfält och snabbgenvägen Ctrl+Shift+V.
+            </p>
+          </div>
+
+          <div class="roadmap-item">
+            <span class="status-pill status-next" data-i18n="rm3Badge">Färdigkodat • Nästa release</span>
+            <h3 data-i18n="rm3Title">Betalkort, Anteckningar &amp; Skärmskydd</h3>
+            <p data-i18n="rm3Desc">
+              Krypterade betalkort och säkra anteckningar, återställning av lösenordshistorik och skärmdumpsskydd på Windows &amp; Android.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-actions" style="justify-content:flex-start;margin-top:24px;">
+          <a href="feedback.html" class="btn btn-primary" data-i18n="rmFeedbackCta">Har du en idé? Önska en funktion →</a>
+          <a href="index.html" class="btn btn-secondary" data-i18n="backHomeBtn">← Till startsidan</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="yearNow"></span> Vaultiq</span>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="index.html" data-i18n="navHome">Hem</a>
+        <a href="feedback.html" data-i18n="navFeedback">Önska funktion</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Integritetspolicy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

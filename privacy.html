@@ -15,7 +15,11 @@
         <span>Vaultiq</span>
       </a>
       <nav class="nav-links">
-        <a href="index.html">← Tillbaka / Back</a>
+        <a href="index.html" data-i18n="navHome">Hem</a>
+        <a href="roadmap.html" data-i18n="navRoadmap">Pågår nu</a>
+        <a href="feedback.html" data-i18n="navFeedback">Önska funktion</a>
+        <a href="privacy.html" class="active" data-i18n="navPrivacy">Integritetspolicy</a>
+        <button id="langToggle" class="lang-btn" type="button">SV / EN</button>
       </nav>
     </div>
   </header>
@@ -45,5 +49,19 @@
       </ul>
     </article>
   </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="yearNow"></span> Vaultiq</span>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="index.html" data-i18n="navHome">Hem</a>
+        <a href="roadmap.html" data-i18n="navRoadmap">Pågår nu</a>
+        <a href="feedback.html" data-i18n="navFeedback">Önska funktion</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

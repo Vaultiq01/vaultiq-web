@@ -5,19 +5,19 @@
 
   const dict = {
     sv: {
+      navHome: "Hem",
       navRoadmap: "Pågår nu",
-      navDonate: "Stöd Vaultiq",
       navFeedback: "Önska funktion",
-      navFeatures: "Säkerhet",
       navPrivacy: "Integritetspolicy",
+      backHomeBtn: "← Till startsidan",
       heroBadge: "100 % lokalt • Reklamfritt • Zero-Knowledge",
       heroTitle1: "Håll dina lösenord",
       heroTitle2: "helt i dina egna händer.",
       heroSub: "Vaultiq är byggt för att vara fritt från molnkonto, spårning och abonnemang. Om du uppskattar appen får du gärna lämna ett frivilligt bidrag för fortsatt underhåll, säkerhetsuppdateringar och nya funktioner.",
       heroDownloadCta: "Ladda ner (Windows & Android)",
       heroStoreCta: "Microsoft Store",
-      heroDonateCta: "Stöd utvecklingen",
-      heroPrivacyCta: "Läs integritetspolicyn",
+      heroRoadmapCta: "Se vad som pågår nu",
+      heroFeedbackCta: "Önska funktion",
       rmEyebrow: "TRANSPARENT UTVECKLING",
       rmTitle: "Detta arbetar vi på just nu",
       rmSub: "Aktuell ute nu är v1.0/v1.1. Nedan ser du funktionerna som färdigställs och testas inför nästa samlade uppdatering!",
@@ -30,6 +30,7 @@
       rm3Badge: "Färdigkodat • Nästa release",
       rm3Title: "Betalkort, Anteckningar & Skärmskydd",
       rm3Desc: "Krypterade betalkort och säkra anteckningar, återställning av lösenordshistorik och skärmdumpsskydd på Windows & Android.",
+      rmFeedbackCta: "Har du en idé? Önska en funktion →",
       donateEyebrow: "FRIVILLIGT STÖD",
       donateTitle: "Bjud på en kaffe eller stötta underhållet",
       donateSub: "Alla funktioner i Vaultiq är alltid gratis. Ditt bidrag går direkt till utveckling, testning och nya uppdateringar.",
@@ -39,7 +40,6 @@
       tierCustomTitle: "Valfritt",
       tierCustomSub: "Eget belopp",
       intlTitle: "Kort, PayPal & Buy Me a Coffee",
-      intlTag: "Globalt",
       intlDesc: "Välj det alternativ som passar dig bäst:",
       cardBtn: "Betala med kort",
       whyEyebrow: "VARFÖR VAULTIQ",
@@ -55,7 +55,7 @@
       f4Desc: "Ingen analys, inga annonser och ingen konto-registrering krävs.",
       fbEyebrow: "FEEDBACK & IDÉER",
       fbTitle: "Önska en ny funktion till Vaultiq",
-      fbSub: "Saknar du något eller har du ett förslag? Skicka in din idé direkt via e-post eller GitHub.",
+      fbSub: "Saknar du något eller har du ett förslag? Skicka in din idé direkt via e-post eller GitHub — ingen valvdata bifogas någonsin.",
       fbTypeFeature: "Ny funktion",
       fbTypeDesign: "Design / UX",
       fbTypeBug: "Buggrapport",
@@ -68,19 +68,19 @@
       fbSentDirectOk: "Tack! Ditt förslag har skickats."
     },
     en: {
+      navHome: "Home",
       navRoadmap: "Roadmap",
-      navDonate: "Support Vaultiq",
       navFeedback: "Request Feature",
-      navFeatures: "Security",
       navPrivacy: "Privacy Policy",
+      backHomeBtn: "← Back to Home",
       heroBadge: "100% Local • Ad-Free • Zero-Knowledge",
       heroTitle1: "Keep your passwords",
       heroTitle2: "truly in your own hands.",
       heroSub: "Vaultiq is built to stay free from cloud lock-in, tracking, and subscriptions. If you enjoy using it, consider leaving a voluntary tip to support ongoing maintenance and updates.",
       heroDownloadCta: "Download (Windows & Android)",
       heroStoreCta: "Microsoft Store",
-      heroDonateCta: "Support development",
-      heroPrivacyCta: "Read Privacy Policy",
+      heroRoadmapCta: "See what's in progress",
+      heroFeedbackCta: "Request Feature",
       rmEyebrow: "ACTIVE DEVELOPMENT",
       rmTitle: "What we are working on right now",
       rmSub: "Currently live is v1.0/v1.1. Below are the features being finalized and tested for our upcoming major update!",
@@ -93,6 +93,7 @@
       rm3Badge: "Code complete • Next release",
       rm3Title: "Cards, Notes & Screen Protection",
       rm3Desc: "Encrypted payment cards and secure notes, one-click password history restore, and screenshot protection on Windows & Android.",
+      rmFeedbackCta: "Have an idea? Request a feature →",
       donateEyebrow: "VOLUNTARY SUPPORT",
       donateTitle: "Buy a coffee or support maintenance",
       donateSub: "Every feature in Vaultiq is free forever. Your tip directly supports maintenance, security testing, and updates.",
@@ -102,7 +103,6 @@
       tierCustomTitle: "Custom",
       tierCustomSub: "Any amount",
       intlTitle: "Card, PayPal & Buy Me a Coffee",
-      intlTag: "Worldwide",
       intlDesc: "Pick the option that works best for you:",
       cardBtn: "Pay by card",
       whyEyebrow: "WHY VAULTIQ",
@@ -118,7 +118,7 @@
       f4Desc: "No analytics, no ads, and no account sign-up required.",
       fbEyebrow: "FEEDBACK & IDEAS",
       fbTitle: "Request a new Vaultiq feature",
-      fbSub: "Missing something or have an idea? Send your suggestion via email or GitHub.",
+      fbSub: "Missing something or have an idea? Send your suggestion via email or GitHub — no vault data is ever attached.",
       fbTypeFeature: "New feature",
       fbTypeDesign: "Design / UX",
       fbTypeBug: "Bug report",
@@ -149,37 +149,33 @@
     bindLink("paypalLink", cfg.payPalMeUrl);
     bindLink("stripeLink", cfg.stripeDonateUrl);
 
-    if (cfg.formspreeEndpoint) {
-      document.getElementById("fbFormspreeBtn").style.display = "inline-flex";
-    }
-    if (!cfg.featureRequestEmail) {
-      document.getElementById("fbEmailBtn").style.display = "none";
-    }
-    if (!cfg.gitHubIssuesNewUrl) {
-      document.getElementById("fbGitHubBtn").style.display = "none";
-    }
+    const fbFormspree = document.getElementById("fbFormspreeBtn");
+    const fbEmail = document.getElementById("fbEmailBtn");
+    const fbGitHub = document.getElementById("fbGitHubBtn");
+    if (fbFormspree && cfg.formspreeEndpoint) fbFormspree.style.display = "inline-flex";
+    if (fbEmail && !cfg.featureRequestEmail) fbEmail.style.display = "none";
+    if (fbGitHub && !cfg.gitHubIssuesNewUrl) fbGitHub.style.display = "none";
   }
 
   function updateAmounts() {
     const pills = document.querySelectorAll(".amount-pill");
+    if (pills.length === 0) return;
+
     pills.forEach((pill) => {
       const val = lang === "sv" ? pill.dataset.sek : pill.dataset.usd;
       if (val && val !== "custom") {
-        const sub = pill.querySelector("span");
         const labelText = lang === "sv" ? `${val} kr` : `$${val}`;
         pill.childNodes[0].nodeValue = labelText + " ";
         if (pill.classList.contains("active")) {
           selectedAmount = val;
         }
-        if (sub) {
-          // keep translated span
-        }
       }
     });
 
     const amountTag = document.getElementById("selectedAmountTag");
+    const customInput = document.getElementById("customAmountInput");
     if (amountTag) {
-      const customVal = document.getElementById("customAmountInput").value;
+      const customVal = customInput ? customInput.value : "";
       const shown = selectedAmount === "custom" ? (customVal || "?") : selectedAmount;
       amountTag.textContent = lang === "sv" ? `${shown} kr` : `$${shown}`;
     }
@@ -187,7 +183,9 @@
 
   function applyLanguage() {
     document.documentElement.lang = lang;
-    document.getElementById("langToggle").textContent = lang === "sv" ? "SV / EN" : "EN / SV";
+    const langBtn = document.getElementById("langToggle");
+    if (langBtn) langBtn.textContent = lang === "sv" ? "SV / EN" : "EN / SV";
+
     const strings = dict[lang];
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
@@ -195,15 +193,21 @@
         el.textContent = strings[key];
       }
     });
-    document.getElementById("fbTitleInput").placeholder = strings.fbTitlePh;
-    document.getElementById("fbBodyInput").placeholder = strings.fbBodyPh;
+
+    const fbTitle = document.getElementById("fbTitleInput");
+    const fbBody = document.getElementById("fbBodyInput");
+    if (fbTitle) fbTitle.placeholder = strings.fbTitlePh;
+    if (fbBody) fbBody.placeholder = strings.fbBodyPh;
     updateAmounts();
   }
 
-  document.getElementById("langToggle").addEventListener("click", () => {
-    lang = lang === "sv" ? "en" : "sv";
-    applyLanguage();
-  });
+  const langBtn = document.getElementById("langToggle");
+  if (langBtn) {
+    langBtn.addEventListener("click", () => {
+      lang = lang === "sv" ? "en" : "sv";
+      applyLanguage();
+    });
+  }
 
   document.querySelectorAll(".amount-pill").forEach((pill) => {
     pill.addEventListener("click", () => {
@@ -211,69 +215,86 @@
       pill.classList.add("active");
       const val = lang === "sv" ? pill.dataset.sek : pill.dataset.usd;
       const customRow = document.getElementById("customAmountRow");
+      const customInput = document.getElementById("customAmountInput");
       if (val === "custom") {
         selectedAmount = "custom";
-        customRow.style.display = "flex";
-        document.getElementById("customAmountInput").focus();
+        if (customRow) customRow.style.display = "flex";
+        if (customInput) customInput.focus();
       } else {
         selectedAmount = val;
-        customRow.style.display = "none";
+        if (customRow) customRow.style.display = "none";
       }
       updateAmounts();
     });
   });
 
-  document.getElementById("customAmountInput").addEventListener("input", updateAmounts);
+  const customInput = document.getElementById("customAmountInput");
+  if (customInput) {
+    customInput.addEventListener("input", updateAmounts);
+  }
 
   function readFeedback() {
-    const title = (document.getElementById("fbTitleInput").value || "").trim();
-    const type = document.getElementById("fbTypeSelect").value;
-    const body = (document.getElementById("fbBodyInput").value || "").trim();
+    const titleEl = document.getElementById("fbTitleInput");
+    const typeEl = document.getElementById("fbTypeSelect");
+    const bodyEl = document.getElementById("fbBodyInput");
     const toast = document.getElementById("fbToast");
+    const title = titleEl ? (titleEl.value || "").trim() : "";
+    const type = typeEl ? typeEl.value : "Feature";
+    const body = bodyEl ? (bodyEl.value || "").trim() : "";
     if (!title) {
-      toast.textContent = dict[lang].fbNeedTitle;
+      if (toast) toast.textContent = dict[lang].fbNeedTitle;
       return null;
     }
-    toast.textContent = "";
+    if (toast) toast.textContent = "";
     return { title: `[${type}] ${title}`, body };
   }
 
-  document.getElementById("fbEmailBtn").addEventListener("click", () => {
-    const fb = readFeedback();
-    if (!fb || !cfg.featureRequestEmail) return;
-    const url = `mailto:${cfg.featureRequestEmail}?subject=${encodeURIComponent("[Vaultiq] " + fb.title)}&body=${encodeURIComponent(fb.body)}`;
-    window.location.href = url;
-  });
+  const fbEmailBtn = document.getElementById("fbEmailBtn");
+  if (fbEmailBtn) {
+    fbEmailBtn.addEventListener("click", () => {
+      const fb = readFeedback();
+      if (!fb || !cfg.featureRequestEmail) return;
+      const url = `mailto:${cfg.featureRequestEmail}?subject=${encodeURIComponent("[Vaultiq] " + fb.title)}&body=${encodeURIComponent(fb.body)}`;
+      window.location.href = url;
+    });
+  }
 
-  document.getElementById("fbGitHubBtn").addEventListener("click", () => {
-    const fb = readFeedback();
-    if (!fb || !cfg.gitHubIssuesNewUrl) return;
-    const sep = cfg.gitHubIssuesNewUrl.includes("?") ? "&" : "?";
-    const url = `${cfg.gitHubIssuesNewUrl}${sep}title=${encodeURIComponent(fb.title)}&body=${encodeURIComponent(fb.body)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-  });
+  const fbGitHubBtn = document.getElementById("fbGitHubBtn");
+  if (fbGitHubBtn) {
+    fbGitHubBtn.addEventListener("click", () => {
+      const fb = readFeedback();
+      if (!fb || !cfg.gitHubIssuesNewUrl) return;
+      const sep = cfg.gitHubIssuesNewUrl.includes("?") ? "&" : "?";
+      const url = `${cfg.gitHubIssuesNewUrl}${sep}title=${encodeURIComponent(fb.title)}&body=${encodeURIComponent(fb.body)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  }
 
-  document.getElementById("fbFormspreeBtn").addEventListener("click", async () => {
-    const fb = readFeedback();
-    if (!fb || !cfg.formspreeEndpoint) return;
-    const toast = document.getElementById("fbToast");
-    try {
-      const res = await fetch(cfg.formspreeEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ title: fb.title, message: fb.body })
-      });
-      if (res.ok) {
-        document.getElementById("fbTitleInput").value = "";
-        document.getElementById("fbBodyInput").value = "";
-        toast.textContent = dict[lang].fbSentDirectOk;
+  const fbFormspreeBtn = document.getElementById("fbFormspreeBtn");
+  if (fbFormspreeBtn) {
+    fbFormspreeBtn.addEventListener("click", async () => {
+      const fb = readFeedback();
+      if (!fb || !cfg.formspreeEndpoint) return;
+      const toast = document.getElementById("fbToast");
+      try {
+        const res = await fetch(cfg.formspreeEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ title: fb.title, message: fb.body })
+        });
+        if (res.ok) {
+          document.getElementById("fbTitleInput").value = "";
+          document.getElementById("fbBodyInput").value = "";
+          if (toast) toast.textContent = dict[lang].fbSentDirectOk;
+        }
+      } catch {
+        if (toast) toast.textContent = "Network error.";
       }
-    } catch {
-      toast.textContent = "Network error.";
-    }
-  });
+    });
+  }
 
-  document.getElementById("yearNow").textContent = String(new Date().getFullYear());
+  const yearEl = document.getElementById("yearNow");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   applyConfig();
   applyLanguage();
 })();
