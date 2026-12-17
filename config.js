@@ -6,5 +6,5 @@ window.VAULTIQ_SUPPORT_CONFIG = {
   stripeDonateUrl: "", // Optional Stripe Payment Link (https://donate.stripe.com/...)
   featureRequestEmail: "vaultiq01@outlook.com",
   gitHubIssuesNewUrl: "https://github.com/vaultiq01/vaultiq/issues/new",
-  formspreeEndpoint: "" // Optional: e.g. "https://formspree.io/f/xxxxxxx"
+  formspreeEndpoint: "https://formspree.io/f/xgaylewe" // Direct support & feature requests -> vaultiq01@outlook.com
 };
