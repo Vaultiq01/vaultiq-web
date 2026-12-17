@@ -153,9 +153,11 @@
             <p style="font-size:0.85rem;color:var(--muted);" data-i18n="supportBoxDesc">
               Behöver du hjälp eller har frågor? Skriv kort nedan och skicka via din e-postapp:
             </p>
+            <input id="supportReplyEmailInput" class="input" type="email" placeholder="Din e-postadress för svar (valfritt)..." style="display:none;" />
             <input id="supportTitleInput" class="input" type="text" placeholder="Ämne (t.ex. Hjälp med synk)..." />
             <textarea id="supportBodyInput" class="input" rows="2" placeholder="Beskriv din fråga eller ditt problem..."></textarea>
             <div class="ext-buttons">
+              <button type="button" id="supportFormspreeBtn" class="btn btn-primary" style="display:none;" data-i18n="fbSendDirect">Skicka direkt</button>
               <button type="button" id="supportEmailBtn" class="btn btn-secondary" data-i18n="supportEmailBtn">Skicka support via e-post</button>
             </div>
             <div class="toast" id="supportToast"></div>

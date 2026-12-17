@@ -61,6 +61,8 @@
       supportBoxDesc: "Behöver du hjälp eller har frågor? Skriv kort nedan och skicka via din e-postapp:",
       supportTitlePh: "Ämne (t.ex. Hjälp med synk)...",
       supportBodyPh: "Beskriv din fråga eller ditt problem...",
+      supportReplyPh: "Din e-postadress för svar (valfritt)...",
+      supportSentDirectOk: "Tack! Ditt supportärende har skickats.",
       supportEmailBtn: "Skicka support via e-post",
       supportNeedTitle: "Skriv minst ett ämne för ditt supportärende.",
       fbEyebrow: "FEEDBACK & IDÉER",
@@ -134,6 +136,8 @@
       supportBoxDesc: "Need help or have questions? Write briefly below and send via your email app:",
       supportTitlePh: "Subject (e.g. Help with sync)...",
       supportBodyPh: "Describe your question or issue...",
+      supportReplyPh: "Your email for a reply (optional)...",
+      supportSentDirectOk: "Thank you! Your support request has been sent.",
       supportEmailBtn: "Send support via Email",
       supportNeedTitle: "Please enter at least a subject for your support request.",
       fbEyebrow: "FEEDBACK & IDEAS",
@@ -173,7 +177,11 @@
     const fbEmail = document.getElementById("fbEmailBtn");
     const fbGitHub = document.getElementById("fbGitHubBtn");
     const supportBtn = document.getElementById("supportEmailBtn");
+    const supportFormspree = document.getElementById("supportFormspreeBtn");
+    const supportReply = document.getElementById("supportReplyEmailInput");
     if (fbFormspree && cfg.formspreeEndpoint) fbFormspree.style.display = "inline-flex";
+    if (supportFormspree && cfg.formspreeEndpoint) supportFormspree.style.display = "inline-flex";
+    if (supportReply && cfg.formspreeEndpoint) supportReply.style.display = "block";
     if (fbEmail && !cfg.featureRequestEmail) fbEmail.style.display = "none";
     if (fbGitHub && !cfg.gitHubIssuesNewUrl) fbGitHub.style.display = "none";
     if (supportBtn && !cfg.featureRequestEmail) supportBtn.style.display = "none";
@@ -223,8 +231,10 @@
 
     const supTitle = document.getElementById("supportTitleInput");
     const supBody = document.getElementById("supportBodyInput");
+    const supReply = document.getElementById("supportReplyEmailInput");
     if (supTitle) supTitle.placeholder = strings.supportTitlePh;
     if (supBody) supBody.placeholder = strings.supportBodyPh;
+    if (supReply) supReply.placeholder = strings.supportReplyPh;
     updateAmounts();
   }
 
@@ -313,6 +323,41 @@
       const sep = cfg.gitHubIssuesNewUrl.includes("?") ? "&" : "?";
       const url = `${cfg.gitHubIssuesNewUrl}${sep}title=${encodeURIComponent(fb.title)}&body=${encodeURIComponent(fb.body)}`;
       window.open(url, "_blank", "noopener,noreferrer");
+    });
+  }
+
+  const supportFormspreeBtn = document.getElementById("supportFormspreeBtn");
+  if (supportFormspreeBtn) {
+    supportFormspreeBtn.addEventListener("click", async () => {
+      const titleEl = document.getElementById("supportTitleInput");
+      const bodyEl = document.getElementById("supportBodyInput");
+      const replyEl = document.getElementById("supportReplyEmailInput");
+      const toast = document.getElementById("supportToast");
+      const subject = titleEl ? (titleEl.value || "").trim() : "";
+      const body = bodyEl ? (bodyEl.value || "").trim() : "";
+      const replyEmail = replyEl ? (replyEl.value || "").trim() : "";
+      if (!subject) {
+        if (toast) toast.textContent = dict[lang].supportNeedTitle;
+        return;
+      }
+      if (!cfg.formspreeEndpoint) return;
+      try {
+        const payload = { subject: `[Vaultiq Support] ${subject}`, message: body };
+        if (replyEmail) payload.email = replyEmail;
+        const res = await fetch(cfg.formspreeEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          if (titleEl) titleEl.value = "";
+          if (bodyEl) bodyEl.value = "";
+          if (replyEl) replyEl.value = "";
+          if (toast) toast.textContent = dict[lang].supportSentDirectOk;
+        }
+      } catch {
+        if (toast) toast.textContent = "Network error.";
+      }
     });
   }
 
