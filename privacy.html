@@ -28,13 +28,16 @@
     <article class="card prose-card">
       <div class="eyebrow">PRIVACY POLICY / INTEGRITETSPOLICY</div>
       <h1>Vaultiq Privacy Policy</h1>
-      <p style="color:var(--muted);margin-bottom:18px;">Effective date / Gäller från: 2026-12-15</p>
+      <p style="color:var(--muted);margin-bottom:18px;">Effective date / Gäller från: 2026-12-17</p>
 
       <h2>English</h2>
       <p><strong>Vaultiq</strong> is an offline-first, zero-knowledge password manager. We do not collect, transmit, store, sell, or share any personal data, passwords, 2FA secrets, analytics, telemetry, or crash logs.</p>
       <ul>
         <li><strong>Local Encryption:</strong> All vault data is stored exclusively on your device in an AES-256-GCM encrypted file (<code>vault.pvalv</code>) protected by a key derived via Argon2id.</li>
         <li><strong>Biometrics &amp; Autofill:</strong> Windows Hello, Android Fingerprint, and Android Autofill operate strictly locally on your device.</li>
+        <li><strong>Browser Extension (Microsoft Edge &amp; Chrome):</strong> The Vaultiq Browser Extension only communicates locally with your unlocked Vaultiq desktop app via Native Messaging (Windows Named Pipe). It reads the active tab's domain strictly to suggest matching accounts and autofills fields only when you click. No passwords, browsing history, or page contents ever leave your computer.</li>
+        <li><strong>Vaultiq Cold Key:</strong> Cold Key recovery files (<code>.vaultiq-cold</code>) are encrypted locally on your device using a split key derived from your USB secret and your personal Paper Code. The Paper Code is never written to the USB drive or sent anywhere.</li>
+        <li><strong>Optional Anonymous Breach Check:</strong> If you manually trigger a breach check, only the first 5 characters of a SHA-1 password hash prefix (k-Anonymity) are queried against Have I Been Pwned; full hashes and passwords are never sent.</li>
         <li><strong>Local Wi-Fi Sync:</strong> Transfers occur directly between your devices over your local Wi-Fi using AES-256-GCM authenticated by a one-time 6-digit PIN. No cloud server is involved.</li>
         <li><strong>Voluntary Support Links:</strong> External donation links open in your web browser; Vaultiq never processes or stores payment details.</li>
       </ul>
@@ -44,6 +47,9 @@
       <ul>
         <li><strong>Lokal kryptering:</strong> All data lagras uteslutande på din egen enhet i en AES-256-GCM-krypterad fil (<code>vault.pvalv</code>) skyddad via Argon2id.</li>
         <li><strong>Biometri &amp; Autofyll:</strong> Windows Hello, fingeravtryck och Android Autofyll körs helt lokalt på enheten.</li>
+        <li><strong>Webbläsartillägg (Microsoft Edge &amp; Chrome):</strong> Tillägget kommunicerar enbart lokalt med din upplåsta Vaultiq-app via Native Messaging på din dator. Det läser bara den aktiva flikens domän för att matcha konton och fyller bara i fält när du själv klickar. Inga lösenord eller besöksdata lämnar någonsin datorn.</li>
+        <li><strong>Vaultiq Cold Key:</strong> Återställningsfiler (<code>.vaultiq-cold</code>) krypteras lokalt med en delad nyckel från USB-hemligheten och din papperskod. Papperskoden sparas aldrig på USB-minnet och skickas aldrig iväg.</li>
+        <li><strong>Valfri anonym läckagekontroll:</strong> Om du manuellt kör säkerhetskollen skickas endast de första 5 tecknen av ett SHA-1-hashprefix (k-Anonymity) — inga lösenord lämnar enheten.</li>
         <li><strong>Lokal Wi-Fi-synk:</strong> Sker direkt mellan dina enheter över lokalt Wi-Fi med AES-256-GCM och engångs-PIN, utan molnserver.</li>
         <li><strong>Frivilligt stöd:</strong> Eventuella donationslänkar öppnas i din webbläsare; Vaultiq hanterar aldrig betalningsuppgifter.</li>
       </ul>
