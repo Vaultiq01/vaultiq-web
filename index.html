@@ -58,52 +58,64 @@
       </div>
     </section>
 
-    <section class="section" id="donate">
+    <section class="section" style="padding-bottom:24px;">
       <div class="donate-shell">
 
-        <!-- Left: Donation selector -->
-        <div class="card">
-          <div class="eyebrow" data-i18n="donateEyebrow">FRIVILLIGT STÖD</div>
-          <h2 data-i18n="donateTitle">Bjud på en kaffe eller stötta underhållet</h2>
-          <p class="card-sub" data-i18n="donateSub">
-            Alla funktioner i Vaultiq är alltid gratis. Ditt bidrag går direkt till utveckling, testning och nya uppdateringar.
+        <!-- Left: Third-Party Scans & Open Source Verification -->
+        <div class="card" id="verified">
+          <div class="eyebrow" data-i18n="trustEyebrow">TREDJEPARTSGRANSKNING &amp; ÖPPEN KOD</div>
+          <h2 data-i18n="trustTitle">Verifierad säkerhet som du kan kontrollera själv</h2>
+          <p class="card-sub" data-i18n="trustSub">
+            All källkod för Vaultiq ligger öppen på GitHub och skannas kontinuerligt av oberoende automatiska säkerhetsverktyg — klicka på valfri rapport nedan för att granska resultaten live:
           </p>
 
-          <div class="amount-grid" id="amountGrid">
-            <button type="button" class="amount-pill" data-sek="35" data-usd="5">
-              35 kr <span data-i18n="tierCoffee">Kaffe</span>
-            </button>
-            <button type="button" class="amount-pill active" data-sek="100" data-usd="10">
-              100 kr <span data-i18n="tierMaintain">Underhåll</span>
-            </button>
-            <button type="button" class="amount-pill" data-sek="250" data-usd="25">
-              250 kr <span data-i18n="tierSupporter">Supporter</span>
-            </button>
-            <button type="button" class="amount-pill" data-sek="custom" data-usd="custom">
-              <span data-i18n="tierCustomTitle">Valfritt</span>
-              <span data-i18n="tierCustomSub">Eget belopp</span>
-            </button>
+          <div class="trust-badges-row">
+            <a href="https://sonarcloud.io/project/overview?id=Vaultiq01_vaultiq" target="_blank" rel="noopener noreferrer">
+              <img src="https://sonarcloud.io/api/project_badges/measure?project=Vaultiq01_vaultiq&amp;metric=alert_status" alt="SonarCloud Quality Gate" />
+            </a>
+            <a href="https://sonarcloud.io/project/overview?id=Vaultiq01_vaultiq" target="_blank" rel="noopener noreferrer">
+              <img src="https://sonarcloud.io/api/project_badges/measure?project=Vaultiq01_vaultiq&amp;metric=security_rating" alt="SonarCloud Security Rating" />
+            </a>
+            <a href="https://github.com/Vaultiq01/vaultiq/actions/workflows/ci-and-codeql.yml" target="_blank" rel="noopener noreferrer">
+              <img src="https://github.com/Vaultiq01/vaultiq/actions/workflows/ci-and-codeql.yml/badge.svg?branch=main" alt="GitHub Actions &amp; CodeQL" />
+            </a>
           </div>
 
-          <div class="custom-amount-row" id="customAmountRow" style="display:none;">
-            <input id="customAmountInput" class="input" type="number" min="1" placeholder="Belopp" />
-          </div>
-
-          <div class="methods-stack">
-            <div class="method-box">
-              <div class="method-header">
-                <span class="method-title" data-i18n="intlTitle">Kort, PayPal &amp; Buy Me a Coffee</span>
-                <span class="tag-cyan" id="selectedAmountTag">100 kr</span>
-              </div>
-              <p style="font-size:0.85rem;color:var(--muted);" data-i18n="intlDesc">
-                Välj det alternativ som passar dig bäst:
+          <div class="roadmap-grid">
+            <div class="roadmap-item is-active">
+              <span class="status-pill status-done" data-i18n="tr1Badge">Betyg A • 0 fel</span>
+              <h3 data-i18n="tr1Title">SonarCloud Säkerhetsanalys</h3>
+              <p data-i18n="tr1Desc">
+                Oberoende statisk analys av hela kodbasen: Security A, Reliability A och Maintainability A med 0 sårbarheter och 0 buggar.
               </p>
-              <div class="ext-buttons">
-                <a id="bmacLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Buy Me a Coffee</a>
-                <a id="ghSponsorsLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Sponsors</a>
-                <a id="paypalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">PayPal.me</a>
-                <a id="stripeLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:none;" data-i18n="cardBtn">Betala med kort</a>
-              </div>
+              <a class="trust-link" href="https://sonarcloud.io/project/overview?id=Vaultiq01_vaultiq" target="_blank" rel="noopener noreferrer" data-i18n="tr1Link">Visa rapport på SonarCloud →</a>
+            </div>
+
+            <div class="roadmap-item is-active">
+              <span class="status-pill status-done" data-i18n="tr2Badge">Godkänd • 37/37 tester</span>
+              <h3 data-i18n="tr2Title">GitHub CodeQL &amp; Kryptotester</h3>
+              <p data-i18n="tr2Desc">
+                Varje uppdatering byggs från grunden på GitHubs servrar med CodeQL-säkerhetsskanning (C# &amp; JS) samt 37 automatiska kryptografi- och synktester.
+              </p>
+              <a class="trust-link" href="https://github.com/Vaultiq01/vaultiq/actions/workflows/ci-and-codeql.yml" target="_blank" rel="noopener noreferrer" data-i18n="tr2Link">Visa körningar på GitHub Actions →</a>
+            </div>
+
+            <div class="roadmap-item">
+              <span class="status-pill status-active" data-i18n="tr3Badge">Publik källkod &amp; SHA-256</span>
+              <h3 data-i18n="tr3Title">Full källkod, SECURITY.md &amp; Checksums</h3>
+              <p data-i18n="tr3Desc">
+                Granska Argon2id, AES-256-GCM, Cold Key och NativeHost själv på GitHub och verifiera nedladdade filer med SHA-256-kontrollsummor.
+              </p>
+              <a class="trust-link" href="https://github.com/Vaultiq01/vaultiq/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="tr3Link">Läs SECURITY.md på GitHub →</a>
+            </div>
+
+            <div class="roadmap-item">
+              <span class="status-pill status-done" data-i18n="tr4Badge">Butiksgranskad</span>
+              <h3 data-i18n="tr4Title">Godkänd i Microsoft Store &amp; Edge</h3>
+              <p data-i18n="tr4Desc">
+                Både Windows-appen (v1.4.0) och webbläsartillägget har genomgått Microsofts certifierings- och säkerhetsgranskning.
+              </p>
+              <a class="trust-link" href="https://apps.microsoft.com/detail/9NCFDHTDB5V5" target="_blank" rel="noopener noreferrer" data-i18n="tr4Link">Öppna Microsoft Store →</a>
             </div>
           </div>
         </div>
@@ -168,62 +180,50 @@
       </div>
     </section>
 
-    <!-- Third-Party Scans & Open Source Verification -->
-    <section class="section" id="verified" style="padding-top:10px;">
+    <!-- Below: Donation selector -->
+    <section class="section" id="donate" style="padding-top:0;">
       <div class="card">
-        <div class="eyebrow" data-i18n="trustEyebrow">TREDJEPARTSGRANSKNING &amp; ÖPPEN KOD</div>
-        <h2 data-i18n="trustTitle">Verifierad säkerhet som du kan kontrollera själv</h2>
-        <p class="card-sub" data-i18n="trustSub">
-          All källkod för Vaultiq ligger öppen på GitHub och skannas kontinuerligt av oberoende automatiska säkerhetsverktyg — klicka på valfri rapport nedan för att granska resultaten live:
+        <div class="eyebrow" data-i18n="donateEyebrow">FRIVILLIGT STÖD</div>
+        <h2 data-i18n="donateTitle">Bjud på en kaffe eller stötta underhållet</h2>
+        <p class="card-sub" data-i18n="donateSub">
+          Alla funktioner i Vaultiq är alltid gratis. Ditt bidrag går direkt till utveckling, testning och nya uppdateringar.
         </p>
 
-        <div class="trust-badges-row">
-          <a href="https://sonarcloud.io/project/overview?id=Vaultiq01_vaultiq" target="_blank" rel="noopener noreferrer">
-            <img src="https://sonarcloud.io/api/project_badges/measure?project=Vaultiq01_vaultiq&amp;metric=alert_status" alt="SonarCloud Quality Gate" />
-          </a>
-          <a href="https://sonarcloud.io/project/overview?id=Vaultiq01_vaultiq" target="_blank" rel="noopener noreferrer">
-            <img src="https://sonarcloud.io/api/project_badges/measure?project=Vaultiq01_vaultiq&amp;metric=security_rating" alt="SonarCloud Security Rating" />
-          </a>
-          <a href="https://github.com/Vaultiq01/vaultiq/actions/workflows/ci-and-codeql.yml" target="_blank" rel="noopener noreferrer">
-            <img src="https://github.com/Vaultiq01/vaultiq/actions/workflows/ci-and-codeql.yml/badge.svg?branch=main" alt="GitHub Actions &amp; CodeQL" />
-          </a>
+        <div class="amount-grid" id="amountGrid">
+          <button type="button" class="amount-pill" data-sek="35" data-usd="5">
+            35 kr <span data-i18n="tierCoffee">Kaffe</span>
+          </button>
+          <button type="button" class="amount-pill active" data-sek="100" data-usd="10">
+            100 kr <span data-i18n="tierMaintain">Underhåll</span>
+          </button>
+          <button type="button" class="amount-pill" data-sek="250" data-usd="25">
+            250 kr <span data-i18n="tierSupporter">Supporter</span>
+          </button>
+          <button type="button" class="amount-pill" data-sek="custom" data-usd="custom">
+            <span data-i18n="tierCustomTitle">Valfritt</span>
+            <span data-i18n="tierCustomSub">Eget belopp</span>
+          </button>
         </div>
 
-        <div class="roadmap-grid">
-          <div class="roadmap-item is-active">
-            <span class="status-pill status-done" data-i18n="tr1Badge">Betyg A • 0 fel</span>
-            <h3 data-i18n="tr1Title">SonarCloud Säkerhetsanalys</h3>
-            <p data-i18n="tr1Desc">
-              Oberoende statisk analys av hela kodbasen: Security A, Reliability A och Maintainability A med 0 sårbarheter och 0 buggar.
-            </p>
-            <a class="trust-link" href="https://sonarcloud.io/project/overview?id=Vaultiq01_vaultiq" target="_blank" rel="noopener noreferrer" data-i18n="tr1Link">Visa rapport på SonarCloud →</a>
-          </div>
+        <div class="custom-amount-row" id="customAmountRow" style="display:none;">
+          <input id="customAmountInput" class="input" type="number" min="1" placeholder="Belopp" />
+        </div>
 
-          <div class="roadmap-item is-active">
-            <span class="status-pill status-done" data-i18n="tr2Badge">Godkänd • 37/37 tester</span>
-            <h3 data-i18n="tr2Title">GitHub CodeQL &amp; Kryptotester</h3>
-            <p data-i18n="tr2Desc">
-              Varje uppdatering byggs från grunden på GitHubs servrar med CodeQL-säkerhetsskanning (C# &amp; JS) samt 37 automatiska kryptografi- och synktester.
+        <div class="methods-stack">
+          <div class="method-box">
+            <div class="method-header">
+              <span class="method-title" data-i18n="intlTitle">Kort, PayPal &amp; Buy Me a Coffee</span>
+              <span class="tag-cyan" id="selectedAmountTag">100 kr</span>
+            </div>
+            <p style="font-size:0.85rem;color:var(--muted);" data-i18n="intlDesc">
+              Välj det alternativ som passar dig bäst:
             </p>
-            <a class="trust-link" href="https://github.com/Vaultiq01/vaultiq/actions/workflows/ci-and-codeql.yml" target="_blank" rel="noopener noreferrer" data-i18n="tr2Link">Visa körningar på GitHub Actions →</a>
-          </div>
-
-          <div class="roadmap-item">
-            <span class="status-pill status-active" data-i18n="tr3Badge">Publik källkod &amp; SHA-256</span>
-            <h3 data-i18n="tr3Title">Full källkod, SECURITY.md &amp; Checksums</h3>
-            <p data-i18n="tr3Desc">
-              Granska Argon2id, AES-256-GCM, Cold Key och NativeHost själv på GitHub och verifiera nedladdade filer med SHA-256-kontrollsummor.
-            </p>
-            <a class="trust-link" href="https://github.com/Vaultiq01/vaultiq/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="tr3Link">Läs SECURITY.md på GitHub →</a>
-          </div>
-
-          <div class="roadmap-item">
-            <span class="status-pill status-done" data-i18n="tr4Badge">Butiksgranskad</span>
-            <h3 data-i18n="tr4Title">Godkänd i Microsoft Store &amp; Edge</h3>
-            <p data-i18n="tr4Desc">
-              Både Windows-appen (v1.4.0) och webbläsartillägget har genomgått Microsofts certifierings- och säkerhetsgranskning.
-            </p>
-            <a class="trust-link" href="https://apps.microsoft.com/detail/9NCFDHTDB5V5" target="_blank" rel="noopener noreferrer" data-i18n="tr4Link">Öppna Microsoft Store →</a>
+            <div class="ext-buttons">
+              <a id="bmacLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Buy Me a Coffee</a>
+              <a id="ghSponsorsLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Sponsors</a>
+              <a id="paypalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">PayPal.me</a>
+              <a id="stripeLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:none;" data-i18n="cardBtn">Betala med kort</a>
+            </div>
           </div>
         </div>
       </div>
