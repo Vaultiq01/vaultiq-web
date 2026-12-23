@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vaultiq – Frivilligt stöd / Support Vaultiq</title>
+  <meta name="description" content="Bjud på en kaffe eller stötta utvecklingen och underhållet av Vaultiq – gratis och reklamfri zero-knowledge lösenordshanterare." />
+  <link rel="canonical" href="https://vaultiq01.github.io/vaultiq-web/donate.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vaultiq – Frivilligt stöd / Buy a Coffee" />
+  <meta property="og:description" content="All Vaultiq features are free forever. Support ongoing development and maintenance." />
+  <meta property="og:url" content="https://vaultiq01.github.io/vaultiq-web/donate.html" />
+  <meta property="og:image" content="https://vaultiq01.github.io/vaultiq-web/og-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="vaultiq-logo.png" />
+  <link rel="stylesheet" href="styles.css?v=9" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="vaultiq-logo.png" alt="Vaultiq logotyp" />
+        <span>Vaultiq</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-i18n="navHome">Hem</a>
+        <a href="roadmap.html" data-i18n="navRoadmap">Pågår nu</a>
+        <a href="feedback.html" data-i18n="navFeedback">Önska funktion</a>
+        <a href="donate.html" class="active" data-i18n="navDonate">Frivilligt stöd</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Integritetspolicy</a>
+        <button id="langToggle" class="lang-btn" type="button">SV / EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section" id="donate" style="padding-top:44px;">
+      <div class="card" style="max-width:780px;margin:0 auto;">
+        <div class="eyebrow" data-i18n="donateEyebrow">FRIVILLIGT STÖD</div>
+        <h1 style="font-size:clamp(1.7rem,3.5vw,2.3rem);margin-bottom:8px;" data-i18n="donateTitle">Bjud på en kaffe eller stötta underhållet</h1>
+        <p class="card-sub" data-i18n="donateSub">
+          Alla funktioner i Vaultiq är alltid gratis. Ditt bidrag går direkt till utveckling, testning och nya uppdateringar.
+        </p>
+
+        <div class="amount-grid" id="amountGrid">
+          <button type="button" class="amount-pill" data-sek="35" data-usd="5">
+            35 kr <span data-i18n="tierCoffee">Kaffe</span>
+          </button>
+          <button type="button" class="amount-pill active" data-sek="100" data-usd="10">
+            100 kr <span data-i18n="tierMaintain">Underhåll</span>
+          </button>
+          <button type="button" class="amount-pill" data-sek="250" data-usd="25">
+            250 kr <span data-i18n="tierSupporter">Supporter</span>
+          </button>
+          <button type="button" class="amount-pill" data-sek="custom" data-usd="custom">
+            <span data-i18n="tierCustomTitle">Valfritt</span>
+            <span data-i18n="tierCustomSub">Eget belopp</span>
+          </button>
+        </div>
+
+        <div class="custom-amount-row" id="customAmountRow" style="display:none;">
+          <input id="customAmountInput" class="input" type="number" min="1" placeholder="Belopp" />
+        </div>
+
+        <div class="methods-stack">
+          <div class="method-box">
+            <div class="method-header">
+              <span class="method-title" data-i18n="intlTitle">Kort, PayPal &amp; Buy Me a Coffee</span>
+              <span class="tag-cyan" id="selectedAmountTag">100 kr</span>
+            </div>
+            <p style="font-size:0.85rem;color:var(--muted);" data-i18n="intlDesc">
+              Välj det alternativ som passar dig bäst:
+            </p>
+            <div class="ext-buttons">
+              <a id="bmacLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Buy Me a Coffee</a>
+              <a id="ghSponsorsLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Sponsors</a>
+              <a id="paypalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">PayPal.me</a>
+              <a id="stripeLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:none;" data-i18n="cardBtn">Betala med kort</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions" style="justify-content:flex-start;margin-top:24px;">
+          <a href="index.html" class="btn btn-secondary" data-i18n="backHomeBtn">← Till startsidan</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="yearNow"></span> Vaultiq</span>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="index.html#support" data-i18n="navSupport">Support</a>
+        <a href="index.html" data-i18n="navHome">Hem</a>
+        <a href="roadmap.html" data-i18n="navRoadmap">Pågår nu</a>
+        <a href="feedback.html" data-i18n="navFeedback">Önska funktion</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Integritetspolicy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js?v=9"></script>
+  <script src="app.js?v=9"></script>
+</body>
+</html>
