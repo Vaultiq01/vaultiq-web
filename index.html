@@ -18,7 +18,7 @@
   <meta name="twitter:description" content="100% local, zero-cloud password manager with Argon2id, AES-256-GCM, local Wi-Fi sync, Cold Key USB recovery, and browser extension." />
   <meta name="twitter:image" content="https://vaultiq01.github.io/vaultiq-web/og-banner.png" />
   <link rel="icon" type="image/png" href="vaultiq-logo.png" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
 
@@ -167,6 +167,67 @@
 
       </div>
     </section>
+
+    <!-- Third-Party Scans & Open Source Verification -->
+    <section class="section" id="verified" style="padding-top:10px;">
+      <div class="card">
+        <div class="eyebrow" data-i18n="trustEyebrow">TREDJEPARTSGRANSKNING &amp; ÖPPEN KOD</div>
+        <h2 data-i18n="trustTitle">Verifierad säkerhet som du kan kontrollera själv</h2>
+        <p class="card-sub" data-i18n="trustSub">
+          All källkod för Vaultiq ligger öppen på GitHub och skannas kontinuerligt av oberoende automatiska säkerhetsverktyg — klicka på valfri rapport nedan för att granska resultaten live:
+        </p>
+
+        <div class="trust-badges-row">
+          <a href="https://sonarcloud.io/project/overview?id=Vaultiq01_vaultiq" target="_blank" rel="noopener noreferrer">
+            <img src="https://sonarcloud.io/api/project_badges/measure?project=Vaultiq01_vaultiq&amp;metric=alert_status" alt="SonarCloud Quality Gate" />
+          </a>
+          <a href="https://sonarcloud.io/project/overview?id=Vaultiq01_vaultiq" target="_blank" rel="noopener noreferrer">
+            <img src="https://sonarcloud.io/api/project_badges/measure?project=Vaultiq01_vaultiq&amp;metric=security_rating" alt="SonarCloud Security Rating" />
+          </a>
+          <a href="https://github.com/Vaultiq01/vaultiq/actions/workflows/ci-and-codeql.yml" target="_blank" rel="noopener noreferrer">
+            <img src="https://github.com/Vaultiq01/vaultiq/actions/workflows/ci-and-codeql.yml/badge.svg?branch=main" alt="GitHub Actions &amp; CodeQL" />
+          </a>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="roadmap-item is-active">
+            <span class="status-pill status-done" data-i18n="tr1Badge">Betyg A • 0 fel</span>
+            <h3 data-i18n="tr1Title">SonarCloud Säkerhetsanalys</h3>
+            <p data-i18n="tr1Desc">
+              Oberoende statisk analys av hela kodbasen: Security A, Reliability A och Maintainability A med 0 sårbarheter och 0 buggar.
+            </p>
+            <a class="trust-link" href="https://sonarcloud.io/project/overview?id=Vaultiq01_vaultiq" target="_blank" rel="noopener noreferrer" data-i18n="tr1Link">Visa rapport på SonarCloud →</a>
+          </div>
+
+          <div class="roadmap-item is-active">
+            <span class="status-pill status-done" data-i18n="tr2Badge">Godkänd • 37/37 tester</span>
+            <h3 data-i18n="tr2Title">GitHub CodeQL &amp; Kryptotester</h3>
+            <p data-i18n="tr2Desc">
+              Varje uppdatering byggs från grunden på GitHubs servrar med CodeQL-säkerhetsskanning (C# &amp; JS) samt 37 automatiska kryptografi- och synktester.
+            </p>
+            <a class="trust-link" href="https://github.com/Vaultiq01/vaultiq/actions/workflows/ci-and-codeql.yml" target="_blank" rel="noopener noreferrer" data-i18n="tr2Link">Visa körningar på GitHub Actions →</a>
+          </div>
+
+          <div class="roadmap-item">
+            <span class="status-pill status-active" data-i18n="tr3Badge">Publik källkod &amp; SHA-256</span>
+            <h3 data-i18n="tr3Title">Full källkod, SECURITY.md &amp; Checksums</h3>
+            <p data-i18n="tr3Desc">
+              Granska Argon2id, AES-256-GCM, Cold Key och NativeHost själv på GitHub och verifiera nedladdade filer med SHA-256-kontrollsummor.
+            </p>
+            <a class="trust-link" href="https://github.com/Vaultiq01/vaultiq/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="tr3Link">Läs SECURITY.md på GitHub →</a>
+          </div>
+
+          <div class="roadmap-item">
+            <span class="status-pill status-done" data-i18n="tr4Badge">Butiksgranskad</span>
+            <h3 data-i18n="tr4Title">Godkänd i Microsoft Store &amp; Edge</h3>
+            <p data-i18n="tr4Desc">
+              Både Windows-appen (v1.4.0) och webbläsartillägget har genomgått Microsofts certifierings- och säkerhetsgranskning.
+            </p>
+            <a class="trust-link" href="https://apps.microsoft.com/detail/9NCFDHTDB5V5" target="_blank" rel="noopener noreferrer" data-i18n="tr4Link">Öppna Microsoft Store →</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -181,7 +242,7 @@
     </div>
   </footer>
 
-  <script src="config.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <script src="config.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

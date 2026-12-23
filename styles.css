@@ -523,3 +523,28 @@ a {
   font-size: 0.87rem;
   color: var(--text-secondary);
 }
+
+/* Third-Party Verification Grid */
+.trust-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.trust-badges-row img {
+  height: 28px;
+  border-radius: 6px;
+}
+
+.trust-link {
+  color: var(--cyan-glow);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: auto;
+}
+
+.trust-link:hover {
+  text-decoration: underline;
+}
