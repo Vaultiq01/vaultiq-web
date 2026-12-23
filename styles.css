@@ -548,3 +548,22 @@ a {
 .trust-link:hover {
   text-decoration: underline;
 }
+
+.notice-banner {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 22px auto 0;
+  max-width: 820px;
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.notice-banner strong {
+  color: #fbbf24;
+  display: block;
+  margin-bottom: 4px;
+}

@@ -18,7 +18,7 @@
   <meta name="twitter:description" content="100% local, zero-cloud password manager with Argon2id, AES-256-GCM, local Wi-Fi sync, Cold Key USB recovery, and browser extension." />
   <meta name="twitter:image" content="https://vaultiq01.github.io/vaultiq-web/og-banner.png" />
   <link rel="icon" type="image/png" href="vaultiq-logo.png" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
 
@@ -57,6 +57,10 @@
         <a href="roadmap.html" class="btn btn-secondary" data-i18n="heroRoadmapCta">Se vad som pågår nu</a>
         <a href="feedback.html" class="btn btn-secondary" data-i18n="heroFeedbackCta">Önska funktion</a>
         <a href="donate.html" class="btn btn-secondary" data-i18n="heroDonateCta">Stöd Vaultiq</a>
+      </div>
+      <div class="notice-banner" role="alert">
+        <strong data-i18n="wifiNoticeTitle">⚠ Viktigt meddelande om lokal Wi-Fi-synk</strong>
+        <span data-i18n="wifiNoticeBody">Lokal Wi-Fi-synk mellan dator och mobil kanske inte fungerar på alla routrar och nätverk. Funktionen kommer därför troligen att tas bort i nästa uppdatering tills vi har lyckats lösa problemet. Använd istället krypterad backup (.vaultiq) eller Cold Key (USB + papperskod) under Inställningar för att flytta ditt valv säkert.</span>
       </div>
     </section>
 
@@ -141,8 +145,8 @@
             <li class="feature-item">
               <div class="feature-dot">✓</div>
               <div>
-                <strong data-i18n="f2Title">Lokal Wi-Fi-synk utan moln</strong>
-                <span data-i18n="f2Desc">Synka direkt mellan dator och mobil med engångs-PIN och krypterad anslutning.</span>
+                <strong data-i18n="f2Title">Krypterad backup (.vaultiq) &amp; Cold Key</strong>
+                <span data-i18n="f2Desc">Flytta valvet säkert mellan dator och mobil via en AES-256-GCM-krypterad backupfil eller USB + papperskod (Wi-Fi-synk pausas tillfälligt).</span>
               </div>
             </li>
             <li class="feature-item">
@@ -196,7 +200,7 @@
     </div>
   </footer>
 
-  <script src="config.js?v=10"></script>
-  <script src="app.js?v=10"></script>
+  <script src="config.js?v=11"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
