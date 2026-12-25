@@ -68,6 +68,11 @@
       supportBodyPh: "Beskriv din fråga eller ditt problem...",
       supportReplyPh: "Din e-postadress för svar (valfritt)...",
       supportSentDirectOk: "Tack! Ditt supportärende har skickats.",
+      bizBoxTitle: "Företag & kommersiell användning",
+      bizTag: "Licensavtal",
+      bizBoxDesc: "Vaultiq är alltid gratis för privatpersoner. Om ditt företag eller din organisation är intresserad av att använda Vaultiq i verksamheten, kontakta oss nedan så kommer vi överens om en licens för kommersiell användning.",
+      bizCtaBtn: "Kontakta oss om företagslicens ↓",
+      bizDefaultSubject: "Företagslicens / kommersiell användning",
       trustEyebrow: "TREDJEPARTSGRANSKNING & ÖPPEN KOD",
       trustTitle: "Verifierad säkerhet som du kan kontrollera själv",
       trustSub: "All källkod för Vaultiq ligger öppen på GitHub och skannas kontinuerligt av oberoende automatiska säkerhetsverktyg — klicka på valfri rapport nedan för att granska resultaten live:",
@@ -167,6 +172,11 @@
       supportBodyPh: "Describe your question or issue...",
       supportReplyPh: "Your email for a reply (optional)...",
       supportSentDirectOk: "Thank you! Your support request has been sent.",
+      bizBoxTitle: "Business & Commercial Use",
+      bizTag: "Commercial License",
+      bizBoxDesc: "Vaultiq is always free for personal, non-commercial use. If your company or organization is interested in using Vaultiq commercially, contact us below to agree on a commercial license.",
+      bizCtaBtn: "Contact us for a commercial license ↓",
+      bizDefaultSubject: "Commercial license inquiry",
       trustEyebrow: "THIRD-PARTY SCANS & OPEN SOURCE",
       trustTitle: "Verified security you can inspect yourself",
       trustSub: "Vaultiq's full source code is public on GitHub and continuously scanned by independent automated security tools — click any report below to verify the live results:",
@@ -332,6 +342,27 @@
     }
     if (toast) toast.textContent = "";
     return { title: `[${type}] ${title}`, body };
+  }
+
+  const bizContactBtn = document.getElementById("bizContactBtn");
+  if (bizContactBtn) {
+    bizContactBtn.addEventListener("click", () => {
+      const supportSection = document.getElementById("support");
+      const titleEl = document.getElementById("supportTitleInput");
+      const replyEl = document.getElementById("supportReplyEmailInput");
+      const bodyEl = document.getElementById("supportBodyInput");
+      if (titleEl && !titleEl.value.trim()) {
+        titleEl.value = dict[lang].bizDefaultSubject;
+      }
+      if (supportSection) {
+        supportSection.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      if (replyEl && replyEl.style.display !== "none") {
+        replyEl.focus();
+      } else if (bodyEl) {
+        bodyEl.focus();
+      }
+    });
   }
 
   const supportEmailBtn = document.getElementById("supportEmailBtn");
