@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vaultiq – Zero-Knowledge Lösenordshanterare för Windows &amp; Android</title>
-  <meta name="description" content="Vaultiq är en gratis, lokal lösenordshanterare utan moln eller prenumerationer. Krypterad med Argon2id &amp; AES-256-GCM, lokal Wi-Fi-synk, Google Authenticator, Cold Key (USB) och webbläsartillägg." />
-  <meta name="keywords" content="Vaultiq, password manager, lösenordshanterare, offline password manager, Argon2id, AES-256-GCM, Windows, Android, Cold Key, zero knowledge" />
+  <title>Vaultiq – Zero-Knowledge Password Manager for Windows &amp; Android</title>
+  <meta name="description" content="Vaultiq is a local-first, zero-knowledge password manager for Windows and Android with Argon2id, AES-256-GCM, Cold Key (USB + Paper Code), and browser extension." />
+  <meta name="keywords" content="Vaultiq, password manager, offline password manager, Argon2id, AES-256-GCM, Windows, Android, Cold Key, zero knowledge" />
   <link rel="canonical" href="https://vaultiq01.github.io/vaultiq-web/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vaultiq" />
-  <meta property="og:title" content="Vaultiq – Håll dina lösenord helt i dina egna händer" />
-  <meta property="og:description" content="100 % lokal, zero-knowledge lösenordshanterare för Windows &amp; Android. Argon2id + AES-256-GCM, krypterad Wi-Fi-synk, Google Authenticator och USB Cold Key." />
+  <meta property="og:title" content="Vaultiq – Keep your passwords truly in your own hands" />
+  <meta property="og:description" content="100% local, zero-knowledge password manager for Windows &amp; Android. Argon2id + AES-256-GCM, Google Authenticator, Cold Key USB recovery, and browser extension." />
   <meta property="og:url" content="https://vaultiq01.github.io/vaultiq-web/" />
   <meta property="og:image" content="https://vaultiq01.github.io/vaultiq-web/og-banner.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Vaultiq – Zero-Knowledge Password Manager (Windows &amp; Android)" />
-  <meta name="twitter:description" content="100% local, zero-cloud password manager with Argon2id, AES-256-GCM, local Wi-Fi sync, Cold Key USB recovery, and browser extension." />
+  <meta name="twitter:description" content="100% local, zero-cloud password manager with Argon2id, AES-256-GCM, Cold Key USB recovery, and browser extension." />
   <meta name="twitter:image" content="https://vaultiq01.github.io/vaultiq-web/og-banner.png" />
   <link rel="icon" type="image/png" href="vaultiq-logo.png" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
 
@@ -34,7 +34,7 @@
         <a href="feedback.html" data-i18n="navFeedback">Önska funktion</a>
         <a href="donate.html" data-i18n="navDonate">Frivilligt stöd</a>
         <a href="privacy.html" data-i18n="navPrivacy">Integritetspolicy</a>
-        <button id="langToggle" class="lang-btn" type="button">SV / EN</button>
+        <select id="langSelect" class="lang-btn" aria-label="Language"></select>
       </nav>
     </div>
   </header>
@@ -213,7 +213,8 @@
     </div>
   </footer>
 
-  <script src="config.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+  <script src="config.js?v=14"></script>
+  <script src="i18n.js?v=14"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

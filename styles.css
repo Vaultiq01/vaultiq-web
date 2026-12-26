@@ -111,8 +111,14 @@ a {
   padding: 6px 14px;
   font-size: 0.82rem;
   font-weight: 600;
+  font-family: inherit;
   cursor: pointer;
   transition: all 0.15s ease;
+}
+
+select.lang-btn option {
+  background: var(--surface);
+  color: var(--text);
 }
 
 .lang-btn:hover {

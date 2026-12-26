@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vaultiq – Integritetspolicy / Privacy Policy</title>
+  <title>Vaultiq – Privacy Policy</title>
   <meta name="description" content="Vaultiq Privacy Policy: 100% local zero-knowledge storage, Argon2id + AES-256-GCM, local browser extension bridge, and zero telemetry." />
   <link rel="canonical" href="https://vaultiq01.github.io/vaultiq-web/privacy.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Vaultiq Privacy Policy / Integritetspolicy" />
+  <meta property="og:title" content="Vaultiq – Privacy Policy" />
   <meta property="og:image" content="https://vaultiq01.github.io/vaultiq-web/og-banner.png" />
   <link rel="icon" type="image/png" href="vaultiq-logo.png" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <header class="topbar">
@@ -25,7 +25,7 @@
         <a href="feedback.html" data-i18n="navFeedback">Önska funktion</a>
         <a href="donate.html" data-i18n="navDonate">Frivilligt stöd</a>
         <a href="privacy.html" class="active" data-i18n="navPrivacy">Integritetspolicy</a>
-        <button id="langToggle" class="lang-btn" type="button">SV / EN</button>
+        <select id="langSelect" class="lang-btn" aria-label="Language"></select>
       </nav>
     </div>
   </header>
@@ -75,7 +75,8 @@
     </div>
   </footer>
 
-  <script src="config.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+  <script src="config.js?v=14"></script>
+  <script src="i18n.js?v=14"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
